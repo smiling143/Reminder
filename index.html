@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reminder Webpage</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1f4037, #99f2c8);
+      color: #fff;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+    .bell {
+      font-size: 160px;
+      cursor: pointer;
+      color: #ffeb3b;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .bell:hover {
+      transform: scale(1.2) rotate(15deg);
+      color: #ff9800;
+    }
+
+    /* Popup Overlay */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Popup Box */
+    .popup {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 30px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      animation: scaleIn 0.4s ease;
+      max-width: 350px;
+      width: 100%;
+    }
+
+    .popup h2 {
+      color: #fff;
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+    .popup p {
+      color: #e0e0e0;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* 📱 Responsive Design */
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      .bell { font-size: 80px; }
+      .popup { max-width: 300px; padding: 25px; }
+      .popup h2 { font-size: 1.3rem; }
+      .popup p { font-size: 0.9rem; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.6rem; }
+      .bell { font-size: 65px; }
+      .popup { max-width: 260px; padding: 20px; }
+      .popup h2 { font-size: 1.1rem; }
+      .popup p { font-size: 0.8rem; }
+      .btn { font-size: 0.9rem; padding: 8px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🚀 Click the bell to see your reminder</h1>
+  <p></p>
+
+  <!-- Bell icon -->
+  <span class="bell" onclick="showPopup()">🔔</span>
+
+  <!-- Popup -->
+<div id="overlay" class="overlay">
+  <div class="popup">
+    <h2>🔔 Reminder!</h2>
+    <p>Bhul toh ni gaye !</p>
+    <p>Bring <strong>OLED, MPU6050, and ESP32</strong> on Monday for the project 😎</p>
+    <button class="btn" onclick="closePopup()">Got it !</button>
+  </div>
+</div>
+
+
+  <script>
+    function showPopup() {
+      document.getElementById("overlay").style.display = "flex";
+    }
+    function closePopup() {
+      document.getElementById("overlay").style.display = "none";
+    }
+  </script>
+</body>
+</html>
